@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>for u babe 💕</title>
+<style>
+body{background:linear-gradient(#ffe4e1,#e6e6fa);font-family:sans-serif;margin:0;height:100vh;display:flex;align-items:center;justify-content:center;color:#ff69b4;overflow:hidden}
+.container{background:#fff;padding:25px;border-radius:30px;box-shadow:0 15px 40px rgba(255,105,180,.4);max-width:320px;text-align:center;border:10px solid #ff69b4}
+h1{font-size:2.8rem;margin:5px 0}
+p{margin:8px 0;font-size:1.1rem}
+.emoji{font-size:5.5rem;cursor:pointer;transition:.3s}
+.emoji:hover{transform:scale(1.3) rotate(10deg)}
+button{background:#ff1493;color:#fff;border:none;padding:14px 32px;font-size:1.3rem;border-radius:50px;margin:10px 0;cursor:pointer;box-shadow:0 5px 15px rgba(255,20,147,.3)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
+.modal-content{background:#fff;padding:35px 25px;border-radius:25px;max-width:280px;text-align:center;box-shadow:0 10px 30px rgba(255,105,180,.5)}
+.floating{position:absolute;font-size:2.2rem;animation:float 3.5s infinite ease-in-out;opacity:.7;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-35px)}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>hey babe!! 🥰</h1>
+<p>ur long distance gf made this just 4 u bc i miss u sm 😭💖</p>
+<div onclick="showNote()" class="emoji">👩‍❤️‍💋‍👩</div>
+<p>click us for love notes!</p>
+<div style="display:flex;justify-content:center;gap:20px;margin:15px 0">
+<span onclick="showNote()" class="emoji" style="font-size:3.8rem">🌷</span>
+<span onclick="showNote()" class="emoji" style="font-size:3.8rem">🐰</span>
+<span onclick="showNote()" class="emoji" style="font-size:3.8rem">🍓</span>
+</div>
+<button onclick="sendHug()">send me a hug!! 🤗</button>
+<p id="counter" style="font-size:1.2rem;margin-top:5px">hugs sent: 0</p>
+</div>
+
+<div id="modal" class="modal">
+<div class="modal-content">
+<p id="note-text" style="font-size:1.35rem;line-height:1.4"></p>
+<button onclick="closeModal()" style="margin-top:15px">ok ily more 💕</button>
+</div>
+</div>
+
+<script>
+const notes=["i love u more than anything in the whole world babe!! 💞","even tho we're far my heart is glued to urs forever 🥹","ur literally the cutest gf ever 🌍✨","thinking abt u rn makes me smile so big 😘","distance sucks but our love is way stronger 💪❤️","u make me the happiest teenage girl alive 🫶","ily sm it hurts (in the best way) 💖","can't wait to squeeze u irl one day!! 🥺"];
+let hugs=0;
+function showNote(){
+  const m=document.getElementById('modal');
+  const t=document.getElementById('note-text');
+  t.innerHTML=notes[Math.floor(Math.random()*notes.length)]+'<br><span style="font-size:0.9rem">— ur gf who adores u 💕</span>';
+  m.style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function sendHug(){
+  hugs++;document.getElementById('counter').innerText=`hugs sent: ${hugs} 🤗`;
+  for(let i=0;i<4;i++)setTimeout(()=>{fly('🤗')},i*120);
+  showNote();
+}
+function fly(emo){
+  const f=document.createElement('div');
+  f.textContent=emo;f.style.position='fixed';f.style.left=Math.random()*100+'vw';f.style.bottom='-30px';f.style.fontSize='3rem';f.style.transition='all 2.8s cubic-bezier(0.25,0.1,0.25,1)';document.body.appendChild(f);
+  setTimeout(()=>{f.style.transform=`translateY(-${window.innerHeight+120}px) rotate(${Math.random()*60-30}deg)`;f.style.opacity=0},30);
+  setTimeout(()=>{f.remove()},3200);
+}
+window.onload=function(){
+  for(let i=0;i<7;i++){
+    const h=document.createElement('div');
+    h.className='floating';h.textContent='❤️';
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDelay=Math.random()*2.5+'s';
+    h.style.top=Math.random()*70+'vh';
+    document.body.appendChild(h);
+  }
+}
+</script>
+</body>
+</html>
